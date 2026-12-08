@@ -15,8 +15,6 @@
     align-items: center;
     justify-content: center;
   }
-  /* Квадратная кнопка. Размер меняется одной переменной --size */
-  .btn {
     --size: min(60vmin, 400px);
     display: block;
     width: var(--size);
@@ -30,28 +28,22 @@
   }
   .btn:hover { transform: scale(1.04); filter: brightness(1.15); }
   .btn:active { transform: scale(.97); }
-  /* Картинка или гифка подгоняется под квадрат кнопки */
   .btn img {
     display: block;
     width: 100%;
     height: 100%;
-    object-fit: cover; /* cover — заполняет весь квадрат; contain — показывает целиком */
-  }
+    object-fit: cover; }
 </style>
 </head>
 <body>
   <a class="btn" href="https://steamcommunity.com/id/surfenwell/">
-    <!-- Замени image.gif на свою картинку или гифку (png, jpg, gif, webp) -->
     <img src="image.gif" alt="Steam">
   </a>
-  <!-- Фоновая музыка: положи файл ambient.mp3 рядом с этой страницей -->
   <audio id="ambient" src="ambient.mp3" loop preload="auto"></audio>
 
   <script>
-    // Браузеры блокируют автозапуск звука, поэтому если он не стартовал сам,
-    // музыка включится при первом нажатии, касании или клавише
     const audio = document.getElementById("ambient");
-    audio.volume = 0.5; // громкость от 0 до 1
+    audio.volume = 0.5; 
 
     function start() {
       audio.play().then(() => {
